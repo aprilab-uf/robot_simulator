@@ -1,0 +1,20 @@
+launch:
+
+- arg:
+    name: "robot_namespace"
+    default: "robot"
+- arg: 
+    name: "start_pose"
+    default: "[0.0,0.0,0.0]"
+
+- node:
+    pkg: "robot_simulator"
+    exec: "turtlebot_sim"
+    name: "turtlebot_sim"
+    param:
+    -
+      name: "robot_namespace"
+      value: "$(var robot_namespace)"
+    -
+      name: "start_pose"
+      value: "$(var start_pose)"
